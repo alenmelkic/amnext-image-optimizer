@@ -1,0 +1,1 @@
+# amnext-image-optimizer
