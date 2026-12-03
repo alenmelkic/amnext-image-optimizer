@@ -1,0 +1,187 @@
+/* amNext Image Optimizer — Admin Styles */
+
+.amnext-io-wrap {
+    max-width: 900px;
+}
+
+/* Sections */
+.amnext-io-section {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin: 16px 0;
+}
+.amnext-io-section h2 {
+    margin-top: 0;
+    padding-top: 0;
+    border-bottom: 1px solid #f0f0f1;
+    padding-bottom: 8px;
+}
+.amnext-io-section h2 small {
+    font-weight: normal;
+    color: #646970;
+    font-size: 13px;
+}
+
+/* Subsection titles within settings form */
+.amnext-io-subsection-title {
+    margin: 24px 0 4px;
+    padding-top: 16px;
+    border-top: 1px solid #f0f0f1;
+    font-size: 14px;
+}
+
+/* Binary status colors */
+.amnext-io-status-ok {
+    color: #00a32a;
+    font-weight: 600;
+}
+.amnext-io-status-error {
+    color: #d63638;
+    font-weight: 600;
+}
+
+/* Counts grid */
+.amnext-io-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.amnext-io-count {
+    background: #f6f7f7;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    padding: 12px 16px;
+    text-align: center;
+    min-width: 100px;
+    flex: 1;
+}
+.amnext-io-count-num {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+.amnext-io-count-label {
+    display: block;
+    font-size: 12px;
+    color: #646970;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+}
+.amnext-io-count-done .amnext-io-count-num { color: #00a32a; }
+.amnext-io-count-pending .amnext-io-count-num { color: #dba617; }
+.amnext-io-count-processing .amnext-io-count-num { color: #2271b1; }
+.amnext-io-count-failed .amnext-io-count-num { color: #d63638; }
+.amnext-io-count-skipped .amnext-io-count-num { color: #8c8f94; }
+
+/* Progress bar */
+.amnext-io-progress-wrap {
+    background: #f0f0f1;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    height: 28px;
+    overflow: hidden;
+    position: relative;
+}
+.amnext-io-progress-bar {
+    background: linear-gradient(90deg, #2271b1, #135e96);
+    height: 100%;
+    min-width: 0;
+    max-width: 100%;
+    transition: width 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+}
+.amnext-io-progress-bar span {
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.2);
+    white-space: nowrap;
+}
+
+/* Batch status */
+.amnext-io-batch-status {
+    margin-top: 8px;
+    min-height: 24px;
+}
+
+/* Batch action buttons */
+.amnext-io-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+.amnext-io-btn-danger {
+    color: #d63638 !important;
+    border-color: #d63638 !important;
+}
+.amnext-io-btn-danger:hover {
+    background: #d63638 !important;
+    color: #fff !important;
+}
+
+/* Action message */
+.amnext-io-action-msg {
+    margin-top: 12px;
+    min-height: 20px;
+    padding: 0;
+}
+.amnext-io-action-msg.success {
+    color: #00a32a;
+}
+.amnext-io-action-msg.error {
+    color: #d63638;
+}
+
+/* Log tables */
+.amnext-io-log-table {
+    font-size: 13px;
+}
+.amnext-io-log-table code {
+    font-size: 12px;
+    word-break: break-all;
+}
+.amnext-io-row-failed {
+    border-left: 3px solid #d63638;
+}
+.amnext-io-row-skipped {
+    border-left: 3px solid #dcdcde;
+}
+
+/* Slider value display */
+input[type="range"] + span {
+    display: inline-block;
+    min-width: 30px;
+    text-align: center;
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+/* Mobile responsive */
+@media screen and (max-width: 782px) {
+    .amnext-io-counts {
+        gap: 8px;
+    }
+    .amnext-io-count {
+        min-width: 80px;
+        padding: 8px 10px;
+    }
+    .amnext-io-count-num {
+        font-size: 22px;
+    }
+    .amnext-io-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .amnext-io-actions .button {
+        text-align: center;
+    }
+}

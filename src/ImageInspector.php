@@ -68,12 +68,15 @@ final class ImageInspector {
      *   - Full scan only for images under 4000x4000; larger images sample sparse grid.
      */
     public function has_alpha( string $file_path ): bool {
-        if ( isset( $this->alpha_cache[ $file_path ] ) ) {
-            return $this->alpha_cache[ $file_path ];
+        $mtime     = file_exists( $file_path ) ? (int) filemtime( $file_path ) : 0;
+        $cache_key = $file_path . '|' . $mtime;
+
+        if ( isset( $this->alpha_cache[ $cache_key ] ) ) {
+            return $this->alpha_cache[ $cache_key ];
         }
 
         $result = $this->detect_alpha( $file_path );
-        $this->alpha_cache[ $file_path ] = $result;
+        $this->alpha_cache[ $cache_key ] = $result;
 
         return $result;
     }
@@ -171,17 +174,24 @@ final class ImageInspector {
 
         $color_type = ord( $header[25] );
 
-        // Color types without alpha capability.
-        if ( $color_type !== 4 && $color_type !== 6 ) {
+        // Color types 0 (greyscale) and 2 (truecolor) never have alpha.
+        // Color type 3 (palette) can have transparency via tRNS chunk.
+        // Color types 4 (grey+alpha) and 6 (RGBA) have alpha channels.
+        if ( $color_type !== 3 && $color_type !== 4 && $color_type !== 6 ) {
             return false;
         }
 
         // Step 2: Pixel-level scan to confirm actual transparency.
+        // GD normalizes all PNG types (including palette+tRNS) to RGBA,
+        // so imagecolorat() alpha check works for all three color types.
         $img = @imagecreatefrompng( $file_path );
         if ( $img === false ) {
             // Assume alpha if we can't load but color type says alpha-capable.
             return true;
         }
+
+        // Ensure alpha channel is preserved (not blended to background).
+        imagesavealpha( $img, true );
 
         $width  = imagesx( $img );
         $height = imagesy( $img );

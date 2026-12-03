@@ -23,12 +23,17 @@ final class Deactivator {
             as_unschedule_all_actions( 'amnext_io_batch_chunk' );
         }
 
-        // Also clear wp-cron fallback.
+        // Also clear wp-cron fallback + queue runner/watchdog events.
         wp_clear_scheduled_hook( 'amnext_io_convert_attachment' );
         wp_clear_scheduled_hook( 'amnext_io_batch_chunk' );
+        wp_clear_scheduled_hook( 'amnext_io_process_attachment' );
+        wp_clear_scheduled_hook( 'amnext_io_run_queue' );
+        wp_clear_scheduled_hook( 'amnext_io_watchdog' );
     }
 
     private static function clear_batch_running_flag(): void {
         delete_option( 'amnext_io_batch_running' );
+        delete_option( 'amnext_io_runner_lock' );
+        delete_option( 'amnext_io_queue_paused' );
     }
 }

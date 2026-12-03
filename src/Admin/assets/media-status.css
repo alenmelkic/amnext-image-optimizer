@@ -1,0 +1,61 @@
+/* amNext Image Optimizer — media library / modal conversion badges. */
+
+.attachment .thumbnail {
+    position: relative;
+}
+
+.amnext-io-media-badge {
+    position: absolute;
+    left: 4px;
+    bottom: 4px;
+    z-index: 10;
+    max-width: calc(100% - 8px);
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-size: 11px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: #fff;
+    pointer-events: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.amnext-io-media-badge--converting {
+    background: rgba(191, 135, 0, 0.95);
+    animation: amnext-io-pulse 1.6s ease-in-out infinite;
+}
+
+.amnext-io-media-badge--failed {
+    background: rgba(214, 54, 56, 0.95);
+}
+
+.amnext-io-media-badge--ready {
+    background: rgba(0, 163, 42, 0.95);
+}
+
+@keyframes amnext-io-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+}
+
+/* List-mode column */
+.amnext-io-state--converting {
+    color: #996800;
+    font-weight: 600;
+}
+
+.amnext-io-state--failed {
+    color: #d63638;
+    font-weight: 600;
+}
+
+.amnext-io-state--complete {
+    color: #00a32a;
+}
+
+.fixed .column-amnext_io_status {
+    width: 12%;
+}
